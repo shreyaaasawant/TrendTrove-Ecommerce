@@ -217,8 +217,69 @@ html {
     color: white;
 } */
 
-.nav-links > .nav-link > i {
+.nav-links > .nav-link > i,
+.nav-links > .nav-link a i {
   font-size: 20px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px; /* Circular hit-area for better UX */
+  height: 36px;
+  border-radius: 50%;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover effects for navbar icons (cart, user, search) */
+.nav-links > .nav-link > i:hover,
+.nav-links > .nav-link a:hover i {
+  background-color: rgba(0, 0, 0, 0.08);
+  color: #000;
+  transform: translateY(-1px) scale(1.06);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Dark theme adjustments */
+.dark-theme .nav-links > .nav-link > i:hover,
+.dark-theme .nav-links > .nav-link a:hover i {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.15);
+}
+
+/* Improve accessibility for keyboard focus */
+.nav-links > .nav-link > i:focus,
+.nav-links > .nav-link a:focus i {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+.dark-theme .nav-links > .nav-link > i:focus,
+.dark-theme .nav-links > .nav-link a:focus i {
+  outline-color: #fff;
+}
+
+/* Optional: hover for mode toggle button to match icon behavior */
+.mode-toggle {
+  background: transparent;
+  border: none;
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.mode-toggle:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px) scale(1.06);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+.dark-theme .mode-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.15);
 }
 
 /* navbar active ----------------*/
